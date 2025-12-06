@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>BEMO13 🎵 | Video & Müzik Platformu</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdn.plyr.io/3.7.8/plyr.css">
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-left">
+            <div class="logo" onclick="window.location.href='index.html'">
+                <i class="fas fa-play-circle"></i>
+                <span class="logo-text">BEMO<span class="logo-highlight">13</span></span>
+            </div>
+            
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Video, müzik, kanal ara...">
+                <button class="search-btn" onclick="searchContent()">Ara</button>
+            </div>
+        </div>
+        
+        <div class="nav-right">
+            <button class="nav-btn upload-btn" onclick="window.location.href='upload.html'">
+                <i class="fas fa-upload"></i>
+                <span>Yükle</span>
+            </button>
+            
+            <button class="nav-btn notify-btn" onclick="toggleNotifications()">
+                <i class="fas fa-bell"></i>
+                <span class="badge">3</span>
+            </button>
+            
+            <div class="user-dropdown" onclick="toggleUserMenu()">
+                <img id="userAvatar" src="https://ui-avatars.com/api/?name=Kullanıcı&background=1DB954&color=fff" alt="Profil">
+                <i class="fas fa-chevron-down"></i>
+                
+                <div class="dropdown-menu">
+                    <a href="profile.html"><i class="fas fa-user"></i> Profilim</a>
+                    <a href="#"><i class="fas fa-video"></i> Videolarım</a>
+                    <a href="#"><i class="fas fa-heart"></i> Beğendiklerim</a>
+                    <a href="#"><i class="fas fa-history"></i> Geçmiş</a>
+                    <hr>
+                    <a href="#"><i class="fas fa-cog"></i> Ayarlar</a>
+                    <a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Çıkış Yap</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="sidebar-section">
+            <a href="index.html" class="sidebar-item active">
+                <i class="fas fa-home"></i>
+                <span>Ana Sayfa</span>
+            </a>
+            <a href="explore.html" class="sidebar-item">
+                <i class="fas fa-compass"></i>
+                <span>Keşfet</span>
+            </a>
+            <a href="subscriptions.html" class="sidebar-item">
+                <i class="fas fa-play-circle"></i>
+                <span>Abonelikler</span>
+            </a>
+            <a href="library.html" class="sidebar-item">
+                <i class="fas fa-photo-video"></i>
+                <span>Kütüphane</span>
+            </a>
+        </div>
+        
+        <div class="sidebar-section">
+            <h4>Çalma Listelerin</h4>
+            <a href="#" class="sidebar-item">
+                <i class="fas fa-heart"></i>
+                <span>Beğendiklerim</span>
+            </a>
+            <a href="#" class="sidebar-item">
+                <i class="fas fa-clock"></i>
+                <span>İzleme Listesi</span>
+            </a>
+            <a href="#" class="sidebar-item">
+                <i class="fas fa-music"></i>
+                <span>Müzikler</span>
+            </a>
+        </div>
+        
+        <div class="sidebar-section">
+            <h4>Abonelikler</h4>
+            <div class="subscription">
+                <img src="https://i.pravatar.cc/30?img=1" alt="Kanal">
+                <span>BEMO Music</span>
+            </div>
+            <div class="subscription">
+                <img src="https://i.pravatar.cc/30?img=2" alt="Kanal">
+                <span>Video Hits</span>
+            </div>
+            <div class="subscription">
+                <img src="https://i.pravatar.cc/30?img=3" alt="Kanal">
+                <span>Trend Videos</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <!-- HERO SECTION -->
+        <div class="hero-section">
+            <div class="hero-content">
+                <h1>Video ve Müzik Dünyasına Hoş Geldin!</h1>
+                <p>Milyonlarca video ve şarkıyı keşfet, izle, dinle, paylaş</p>
+                <div class="hero-buttons">
+                    <button class="btn-primary" onclick="window.location.href='explore.html'">
+                        <i class="fas fa-play"></i> Hemen İzle
+                    </button>
+                    <button class="btn-secondary" onclick="window.location.href='upload.html'">
+                        <i class="fas fa-upload"></i> Video Yükle
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- TREND VIDEOS -->
+        <section class="section">
+            <div class="section-header">
+                <h2><i class="fas fa-fire"></i> Trend Videolar</h2>
+                <a href="#" class="see-all">Tümünü Gör</a>
+            </div>
+            
+            <div class="video-grid" id="trendingVideos">
+                <!-- Videolar JavaScript ile yüklenecek -->
+                <div class="skeleton-video"></div>
+                <div class="skeleton-video"></div>
+                <div class="skeleton-video"></div>
+                <div class="skeleton-video"></div>
+            </div>
+        </section>
+
+        <!-- RECOMMENDED FOR YOU -->
+        <section class="section">
+            <div class="section-header">
+                <h2><i class="fas fa-star"></i> Sana Özel</h2>
+                <a href="#" class="see-all">Daha Fazla</a>
+            </div>
+            
+            <div class="video-grid" id="recommendedVideos">
+                <!-- Videolar JavaScript ile yüklenecek -->
+            </div>
+        </section>
+
+        <!-- MUSIC VIDEOS -->
+        <section class="section">
+            <div class="section-header">
+                <h2><i class="fas fa-music"></i> Müzik Videoları</h2>
+                <a href="#" class="see-all">Tüm Müzikler</a>
+            </div>
+            
+            <div class="video-grid" id="musicVideos">
+                <!-- Videolar JavaScript ile yüklenecek -->
+            </div>
+        </section>
+
+        <!-- LIVE STREAMS -->
+        <section class="section">
+            <div class="section-header">
+                <h2><i class="fas fa-broadcast-tower"></i> Canlı Yayınlar</h2>
+                <a href="#" class="see-all">Tüm Canlılar</a>
+            </div>
+            
+            <div class="video-grid" id="liveStreams">
+                <!-- Canlı yayınlar JavaScript ile yüklenecek -->
+            </div>
+        </section>
+    </main>
+
+    <!-- VIDEO PLAYER MODAL -->
+    <div id="videoModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="videoModalTitle"></h3>
+                <button class="close-btn" onclick="closeVideoModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="video-container">
+                    <video id="playerVideo" controls crossorigin playsinline>
+                        <source src="" type="video/mp4">
+                    </video>
+                </div>
+                <div class="video-info">
+                    <div class="video-stats">
+                        <span><i class="fas fa-eye"></i> <span id="viewCount">0</span> görüntüleme</span>
+                        <span><i class="far fa-calendar"></i> <span id="uploadDate">Bugün</span></span>
+                    </div>
+                    <div class="video-actions">
+                        <button class="action-btn like-btn" onclick="likeVideo()">
+                            <i class="far fa-thumbs-up"></i>
+                            <span id="likeCount">0</span>
+                        </button>
+                        <button class="action-btn dislike-btn" onclick="dislikeVideo()">
+                            <i class="far fa-thumbs-down"></i>
+                            <span id="dislikeCount">0</span>
+                        </button>
+                        <button class="action-btn" onclick="addToPlaylist()">
+                            <i class="far fa-bookmark"></i> Kaydet
+                        </button>
+                        <button class="action-btn" onclick="shareVideo()">
+                            <i class="fas fa-share"></i> Paylaş
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <div class="logo">
+                    <i class="fas fa-play-circle"></i>
+                    <span class="logo-text">BEMO<span class="logo-highlight">13</span></span>
+                </div>
+                <p>Video ve müzik dünyasının yeni adresi</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Keşfet</h4>
+                <a href="#">Trend Videolar</a>
+                <a href="#">Müzikler</a>
+                <a href="#">Canlı Yayınlar</a>
+                <a href="#">Kategoriler</a>
+            </div>
+            
+            <div class="footer-section">
+                <h4>BEMO13</h4>
+                <a href="#">Hakkımızda</a>
+                <a href="#">İletişim</a>
+                <a href="#">Kariyer</a>
+                <a href="#">Reklam</a>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Yardım</h4>
+                <a href="#">Yardım Merkezi</a>
+                <a href="#">İçerik Politikası</a>
+                <a href="#">Telif Hakkı</a>
+                <a href="#">Gizlilik</a>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 BEMO13. Tüm hakları saklıdır.</p>
+            <div class="footer-links">
+                <a href="#">Şartlar</a>
+                <a href="#">Gizlilik</a>
+                <a href="#">Politikalar</a>
+                <a href="#" onclick="changeTheme()">Tema: <span id="themeText">Koyu</span></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script src="https://cdn.plyr.io/3.7.8/plyr.js"></script>
+    <script src="main.js"></script>
+    <script src="firebase.js"></script>
+</body>
+</html>
